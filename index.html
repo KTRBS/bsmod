@@ -511,11 +511,11 @@
             const ts = new Date().getTime();
             try {
                 const [apps, oapps, iapps, prod, ads] = await Promise.all([
-                    fetch(`./apps.json?${ts}`).then(r => r.json()).catch(() => []),
-                    fetch(`./oapps.json?${ts}`).then(r => r.json()).catch(() => []),
-                    fetch(`./iapps.json?${ts}`).then(r => r.json()).catch(() => []),
-                    fetch(`./prod.json?${ts}`).then(r => r.json()).catch(() => []),
-                    fetch(`./ads.json?${ts}`).then(r => r.json()).catch(() => [])
+                    fetch(`/data/apps.json?${ts}`).then(r => r.json()).catch(() => []),
+                    fetch(`/data/oapps.json?${ts}`).then(r => r.json()).catch(() => []),
+                    fetch(`/data/iapps.json?${ts}`).then(r => r.json()).catch(() => []),
+                    fetch(`/data/prod.json?${ts}`).then(r => r.json()).catch(() => []),
+                    fetch(`/data/ads.json?${ts}`).then(r => r.json()).catch(() => [])
                 ]);
                 prodData = CONFIG.isMaintenance === "on" ? [] : prod.map(a => ({...a, type:'prod'}));
                 offlineData = apps.map(a => ({...a, type:'offline'}));

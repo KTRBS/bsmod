@@ -414,8 +414,8 @@ null rythm hackersh feature hack hack 2 hack 3 tutorial tutorial1 line2 line 3 l
                 }
 
                 const [apps, prods] = await Promise.all([
-                    fetch(`../../apps.json`).then(r => r.json()).catch(() => []),
-                    fetch(`../../prod.json`).then(r => r.json()).catch(() => [])
+                    fetch(`/data/apps.json`).then(r => r.json()).catch(() => []),
+                    fetch(`/data/prod.json`).then(r => r.json()).catch(() => [])
                 ]);
                 const combined = [...apps, ...prods];
                 const moreList = document.getElementById('js-more-by-list');

@@ -211,10 +211,10 @@
             const ts = new Date().getTime();
             try {
                 const [apps, oapps, iapps, prod] = await Promise.all([
-                    fetch(`../apps.json?${ts}`).then(r => r.json()).catch(() => []),
-                    fetch(`../oapps.json?${ts}`).then(r => r.json()).catch(() => []),
-                    fetch(`../iapps.json?${ts}`).then(r => r.json()).catch(() => []),
-                    fetch(`../prod.json?${ts}`).then(r => r.json()).catch(() => [])
+                    fetch(`/data/apps.json?${ts}`).then(r => r.json()).catch(() => []),
+                    fetch(`/data/oapps.json?${ts}`).then(r => r.json()).catch(() => []),
+                    fetch(`/data/iapps.json?${ts}`).then(r => r.json()).catch(() => []),
+                    fetch(`/data/prod.json?${ts}`).then(r => r.json()).catch(() => [])
                 ]);
                 prodData = prod.map(a => ({...a, type:'prod', color:'#ff3b30'}));
                 allData = [

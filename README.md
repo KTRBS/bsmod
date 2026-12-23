@@ -42,15 +42,15 @@ GitHub Pagesで公開しているBrawl Stars MOD配布サイト
 | `json-builder.html` | config.json組み立てツール |
 | `p.html` / `tale.html` / `april.html` | 個別ページ |
 
-## ルートのJSONの役割
+## JSONの役割（data/ に集約、config.jsonのみルート）
 
 | ファイル | 参照元 | 用途 |
 |---|---|---|
-| `apps.json` | `index.html`、生成MODページ、legacy | MOD一覧データ（本体） |
-| `oapps.json` / `iapps.json` | `index.html`、`p.html`、legacy | 一覧データ（別カテゴリ） |
-| `prod.json` | `index.html`、生成MODページ、legacy | iOS対応MOD等の一覧 |
-| `ads.json` | `index.html` | 広告ローテーション |
-| `apks.json` / `ipas.json` / `servers.json` | `selfhost.html` | Selfhostダウンロード一覧 |
+| `data/apps.json` | `index.html`、生成MODページ、legacy | MOD一覧データ（本体） |
+| `data/oapps.json` / `data/iapps.json` | `index.html`、`p.html`、legacy | 一覧データ（別カテゴリ） |
+| `data/prod.json` | `index.html`、生成MODページ、legacy | iOS対応MOD等の一覧 |
+| `data/ads.json` | `index.html` | 広告ローテーション |
+| `data/apks.json` / `data/ipas.json` / `data/servers.json` | `selfhost.html` | Selfhostダウンロード一覧 |
 | `config.json` | `legacy/index.html2`、`json-builder.html`（出力名） | 更新日時等の設定 |
 
 ## その他の重要ファイル

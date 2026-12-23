@@ -92,9 +92,9 @@
 
         async function loadData(type, version) {
             const fileMap = {
-                "apk": "apks.json",
-                "ipa": "ipas.json",
-                "server": "servers.json"
+                "apk": "/data/apks.json",
+                "ipa": "/data/ipas.json",
+                "server": "/data/servers.json"
             };
             const response = await fetch(fileMap[type]);
             const data = await response.json();

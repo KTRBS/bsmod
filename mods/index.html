@@ -401,8 +401,8 @@
 
                 // アプリリスト群の処理 (More by / Suggested)
                 const [apps, prods] = await Promise.all([
-                    fetch(`../apps.json`).then(r => r.json()).catch(() => []),
-                    fetch(`../prod.json`).then(r => r.json()).catch(() => [])
+                    fetch(`/data/apps.json`).then(r => r.json()).catch(() => []),
+                    fetch(`/data/prod.json`).then(r => r.json()).catch(() => [])
                 ]);
                 const combined = [...apps, ...prods];
                 const moreList = document.getElementById('js-more-by-list');

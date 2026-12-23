@@ -204,10 +204,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 const t = i18n[currentLang];
                 const timestamp = new Date().getTime();
                 const responses = await Promise.all([
-                    fetch(`../apps.json?${timestamp}`).then(res => res.json()),
-                    fetch(`../oapps.json?${timestamp}`).then(res => res.json()),
-                    fetch(`../iapps.json?${timestamp}`).then(res => res.json()),
-                    fetch(`../prod.json?${timestamp}`).then(res => res.json())
+                    fetch(`/data/apps.json?${timestamp}`).then(res => res.json()),
+                    fetch(`/data/oapps.json?${timestamp}`).then(res => res.json()),
+                    fetch(`/data/iapps.json?${timestamp}`).then(res => res.json()),
+                    fetch(`/data/prod.json?${timestamp}`).then(res => res.json())
                 ]);
 
                 let [appsData, oappsData, iappsData, prodData] = responses;
