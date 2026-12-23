@@ -6,7 +6,8 @@ on:
     branches:
       - main
     paths:
-      - 'resources/**'
+      - 'mods/*/version.json'
+      - 'mods/*/info_en.html'
       - 'template.html'
       - 'generate.js'
 
