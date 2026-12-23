@@ -52,15 +52,14 @@ GitHub Pagesで公開しているBrawl Stars MOD配布サイト
 | `ads.json` | `index.html` | 広告ローテーション |
 | `apks.json` / `ipas.json` / `servers.json` | `selfhost.html` | Selfhostダウンロード一覧 |
 | `config.json` | `legacy/index.html2`、`json-builder.html`（出力名） | 更新日時等の設定 |
-| `manifest.json` / `site.webmanifest` | （現行ページからの参照なし） | PWAマニフェスト。`icon-512x512.png` を参照 |
 
 ## その他の重要ファイル
 
 - `CNAME` — カスタムドメイン `ktr.brawlmods.com`。消すとドメインが外れる
 - `_config.yml` — GitHub Pages設定（`.well-known` を含める）
 - `ads.txt` — 広告審査用
-- `icon.png` / `icon-512x512.png` — サイトアイコン（現在は同一内容の複製。
-  `icon-512x512.png` はマニフェスト類が参照）
+- `icon.png` — サイトアイコン（正本。重複だった `icon-512x512.png` と未参照の
+  `manifest.json` / `site.webmanifest` は2026-12-24に削除済み）
 
 ## 整理メモ
 
