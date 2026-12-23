@@ -146,6 +146,8 @@ for path, pairs in EDITS:
         text = f.read()
     for old, new in pairs:
         if old not in text:
+            if new in text:
+                continue  # already applied by a previous partial run
             sys.exit(f"FAIL: {old!r} not found in {path}")
         text = text.replace(old, new)
     with open(path, "w", encoding="utf-8") as f:
