@@ -1,18 +1,5 @@
 + git rm -q mods/unify-error.txt
-+ git rm -q resources/bsre/index.html
+resources/ already gone; resuming with reference rewrites
+edited template.html
 
-fatal: pathspec 'resources/bsre/index.html' did not match any files
-Traceback (most recent call last):
-  File "/home/runner/work/bsmod/bsmod/unify-mods.py", line 36, in <module>
-    git("rm", "-q", p)
-    ~~~^^^^^^^^^^^^^^^
-  File "/home/runner/work/bsmod/bsmod/unify-mods.py", line 27, in git
-    run("git", *args)
-    ~~~^^^^^^^^^^^^^^
-  File "/home/runner/work/bsmod/bsmod/unify-mods.py", line 23, in run
-    subprocess.run(args, check=True)
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/subprocess.py", line 578, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command '('git', 'rm', '-q', 'resources/bsre/index.html')' returned non-zero exit status 128.
+FAIL: 'const resDir = `../resources/${codename}`;' not found in mods/index.html
