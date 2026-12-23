@@ -30,25 +30,33 @@ def git(*args):
 if os.path.exists("mods/unify-error.txt"):
     git("rm", "-q", "mods/unify-error.txt")
 
-# --- 1. discard the three colliding/stub files -------------------------
-for p in ("resources/bsre/index.html", "resources/tale/index.html",
-          "resources/info.html"):
-    git("rm", "-q", p)
-
-# --- 2. move every remaining resources/<mod>/* into mods/<mod>/ --------
-mods = sorted(d for d in os.listdir("resources")
-              if os.path.isdir(os.path.join("resources", d)))
-assert len(mods) == 18, f"expected 18 mods, got {mods}"
-moved = 0
-for mod in mods:
-    os.makedirs(os.path.join("mods", mod), exist_ok=True)
-    for name in sorted(os.listdir(os.path.join("resources", mod))):
-        git("mv", os.path.join("resources", mod, name),
-            os.path.join("mods", mod, name))
-        moved += 1
-    os.rmdir(os.path.join("resources", mod))
-os.rmdir("resources")  # fails loudly if anything was left behind
-print(f"moved {moved} files from resources/ to mods/")
+# --- 1+2. discard stubs + move resources/<mod>/* into mods/<mod>/ ------
+# Idempotent: a previous run's staged moves were committed by the
+# workflow auto-commit step even though the run then failed verify,
+# so resources/ may already be gone.
+if os.path.isdir("resources"):
+    for p in ("resources/bsre/index.html", "resources/tale/index.html",
+              "resources/info.html"):
+        if os.path.exists(p):
+            git("rm", "-q", p)
+    mods = sorted(d for d in os.listdir("resources")
+                  if os.path.isdir(os.path.join("resources", d)))
+    assert len(mods) == 18, f"expected 18 mods, got {mods}"
+    moved = 0
+    for mod in mods:
+        os.makedirs(os.path.join("mods", mod), exist_ok=True)
+        for name in sorted(os.listdir(os.path.join("resources", mod))):
+            git("mv", os.path.join("resources", mod, name),
+                os.path.join("mods", mod, name))
+            moved += 1
+        os.rmdir(os.path.join("resources", mod))
+    os.rmdir("resources")
+    print(f"moved {moved} files from resources/ to mods/")
+else:
+    mods = sorted(d for d in os.listdir("mods")
+                  if os.path.exists(os.path.join("mods", d, "version.json")))
+    assert len(mods) == 18, f"expected 18 mods, got {mods}"
+    print("resources/ already gone; resuming with reference rewrites")
 
 # --- 3. rewrite references ----------------------------------------------
 # (path, [(old, new), ...]) applied in order; every old must occur.
