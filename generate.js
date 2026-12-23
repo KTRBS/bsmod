@@ -1,4 +1,4 @@
-// One-shot bootstrap (2026-12-24): runs the resources/ -> mods/
+// One-shot bootstrap final (2026-12-24): runs the resources/ -> mods/
 // unification script, which rewrites this file with the real
 // generator before committing. On failure, writes the error to
 // mods/unify-error.txt so the auto-commit step publishes it.
