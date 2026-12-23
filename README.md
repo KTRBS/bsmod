@@ -37,10 +37,10 @@ GitHub Pagesで公開しているBrawl Stars MOD配布サイト
 | `dev/<作者名>/` | 作者ごとのページと `data.json` |
 | `legacy/` | 旧ページ群。**URL維持のため意図的に残している** |
 | `scre/` | ネタページ。**意図的に残している** |
-| `kazare.html` / `kazare/` | Kazare関連ページとデータ |
+| `kazare/` | Kazare関連データ（旧 `kazare.html` は `legacy/` へ移動済み） |
 | `selfhost.html` / `selfhost/` | Selfhostダウンロードページ |
 | `json-builder.html` | config.json組み立てツール |
-| `p.html` / `tale.html` / `april.html` | 個別ページ |
+| `p.html` | 個別ページ（旧 `tale.html` / `april.html` は `legacy/` へ移動済み） |
 
 ## JSONの役割（data/ に集約、config.jsonのみルート）
 
