@@ -105,7 +105,7 @@ EDITS = [
          "1. `mods/<mod名>/version.json`"),
         ("つまり通常の更新で触るのは `resources/` だけです。",
          "つまり通常の更新で触るのは `mods/<mod名>/` だけです。\n"
-         "（2026-12-24に `resources/` を `mods/` へ一本化済み）"),
+         "（2026-12-24に旧 resources フォルダを `mods/` へ一本化済み）"),
         ("- `mods/*/index.html` — `template.html` + "
          "`resources/*/version.json` から生成",
          "- `mods/*/index.html` — `template.html` + "
