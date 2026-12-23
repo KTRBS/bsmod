@@ -1,0 +1,6 @@
+{
+  "displayName": "Hedge",
+  "apps": [
+    { "id": "bsd", "mode": "prod", "name": "BSD Brawl", "subtitle": "BSD Brawl by Hedge" }
+  ]
+}
