@@ -122,7 +122,7 @@ EDITS = [
         ("`resources/rythm/`", "`mods/rythm/`"),
         ("- フォルダ名の大文字小文字",
          "- `.github/workflows/generate.yml` のトリガー paths は手動更新が必要"
-         "（App権限不足のため未変更）: `resources/**` を "
+         "（App権限不足のため未変更）: 旧トリガー（resources配下）を "
          "`mods/*/version.json` と `mods/*/info_en.html` に差し替えること。"
          "それまでは version.json 編集だけでは自動生成が走らない"
          "（template.html / generate.js 変更と手動実行は有効）。\n"
