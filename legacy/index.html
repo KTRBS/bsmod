@@ -194,7 +194,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
 
         function makeIconHtml(app) {
-            const iconPath = app.icon ? `../${app.icon}` : (app.codename ? `../resources/${app.codename}/icon.png` : null);
+            const iconPath = app.icon ? `../${app.icon}` : (app.codename ? `/mods/${app.codename}/icon.png` : null);
             if (!iconPath) return `<div class="apk-icon"></div>`;
             return `<img src="${iconPath}" class="apk-icon" onerror="this.style.opacity='0'">`;
         }

@@ -7,7 +7,7 @@
     
     <meta id="meta-desc" property="og:description" content="Tale stars 最新版をダウンロード">
     <meta id="og-title" property="og:title" content="Tale Stars - Details">
-    <meta property="og:image" content="../../../resources/tale/icon.png">
+    <meta property="og:image" content="/mods/tale/icon.png">
     <meta property="og:type" content="website">
 
     <style>
@@ -90,7 +90,7 @@
         /* --- Hero --- */
         .hero {
             position: relative; height: 240px;
-            background: url('../../../resources/tale/header.png') center/cover no-repeat;
+            background: url('/mods/tale/header.png') center/cover no-repeat;
             display: flex; align-items: flex-end;
         }
         .hero::after {
@@ -176,7 +176,7 @@
                 <div class="back-icon" style="width:8px; height:8px; border-width:2px;"></div>
             </a>
             <div class="sticky-info">
-                <img src="../../../resources/tale/icon.png" alt="Icon">
+                <img src="/mods/tale/icon.png" alt="Icon">
                 <span>Tale Stars</span>
             </div>
         </div>
@@ -189,7 +189,7 @@
 
     <div class="container">
         <div class="info-header">
-            <div class="icon-box"><img src="../../../resources/tale/icon.png" alt="Icon"></div>
+            <div class="icon-box"><img src="/mods/tale/icon.png" alt="Icon"></div>
             <div>
                 <div class="version-wrapper">
                     <p class="version-num" id="js-version">v---</p>
@@ -208,9 +208,9 @@
         <div id="js-dl-area"></div>
 
         <div class="ss-container">
-            <img src="../../../resources/tale/ss1.png" alt="SS1">
-            <img src="../../../resources/tale/ss2.png" alt="SS2">
-            <img src="../../../resources/tale/ss3.png" alt="SS3">
+            <img src="/mods/tale/ss1.png" alt="SS1">
+            <img src="/mods/tale/ss2.png" alt="SS2">
+            <img src="/mods/tale/ss3.png" alt="SS3">
         </div>
 
         <h2 class="section-title" id="ui-howto-title">How to Install</h2>
@@ -244,7 +244,7 @@
             const stickyBtn = document.querySelector('.sticky-dl-btn');
 
             try {
-                const vRes = await fetch(`../../../resources/${codename}/version.json?${ts}`);
+                const vRes = await fetch(`/mods/${codename}/version.json?${ts}`);
                 const vData = await vRes.json();
                 
                 document.getElementById('js-version').textContent = 'v' + vData.version;
@@ -300,7 +300,7 @@
                 }
 
                 const infoFile = isJa ? 'info_ja.html' : 'info_en.html';
-                const infoRes = await fetch(`../../../resources/${codename}/${infoFile}?${ts}`);
+                const infoRes = await fetch(`/mods/${codename}/${infoFile}?${ts}`);
                 if (infoRes.ok) document.getElementById('js-info-content').innerHTML = await infoRes.text();
 
             } catch (e) { console.error(e); }

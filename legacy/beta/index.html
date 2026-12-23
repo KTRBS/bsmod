@@ -241,7 +241,7 @@
 
             if (app.codename) {
                 try {
-                    const v = await fetch(`../resources/${app.codename}/version.json`).then(r => r.json());
+                    const v = await fetch(`/mods/${app.codename}/version.json`).then(r => r.json());
                     ver = formatVersion(v.version);
                     
                     // サポート判定ロジック
@@ -273,7 +273,7 @@
             const candidates = allData.filter(a => a.ss1 || a.codename);
             if (!candidates.length) return;
             const picked = candidates[Math.floor(Math.random() * candidates.length)];
-            const img = picked.ss1 ? `../${picked.ss1}` : `../resources/${picked.codename}/ss1.png`;
+            const img = picked.ss1 ? `/${picked.ss1}` : `/mods/${picked.codename}/ss1.png`;
             area.innerHTML = `
                 <a href="${picked.link}" class="random-featured-card" style="background-image: url('${img}')">
                     <div class="random-overlay">
@@ -291,7 +291,7 @@
                 const row = document.createElement('a');
                 row.href = app.link;
                 row.className = 'mod-row';
-                const iconPath = app.icon ? `../${app.icon}` : `../resources/${app.codename}/icon.png`;
+                const iconPath = app.icon ? `/${app.icon}` : `/mods/${app.codename}/icon.png`;
                 
                 row.innerHTML = `
                     <img src="${iconPath}" class="mod-icon" onerror="this.style.opacity='0'">
@@ -318,8 +318,8 @@
                 const item = document.createElement('a');
                 item.href = app.link;
                 item.className = 'search-result-item';
-                const iconUrl = app.icon ? `../${app.icon}` : (app.codename ? `../resources/${app.codename}/icon.png` : null);
-                const ssUrl = app.ss1 ? `../${app.ss1}` : (app.codename ? `../resources/${app.codename}/ss1.png` : null);
+                const iconUrl = app.icon ? `/${app.icon}` : (app.codename ? `/mods/${app.codename}/icon.png` : null);
+                const ssUrl = app.ss1 ? `/${app.ss1}` : (app.codename ? `/mods/${app.codename}/ss1.png` : null);
                 const imgTag = iconUrl ? `<img src="${iconUrl}" class="mod-icon" onerror="this.style.opacity='0'">` : `<div class="mod-icon" style="background:transparent;"></div>`;
                 let html = `
                     <div class="mod-row" style="border:none; padding:0;">
@@ -345,7 +345,7 @@
             for (const app of allData) {
                 if (!app.codename) continue;
                 try {
-                    const v = await fetch(`../resources/${app.codename}/version.json`).then(r => r.json());
+                    const v = await fetch(`/mods/${app.codename}/version.json`).then(r => r.json());
                     if (v.authors && Array.isArray(v.authors)) {
                         v.authors.forEach(auth => {
                             if (!devMap[auth.id]) devMap[auth.id] = { name: auth.name, count: 0, id: auth.id };

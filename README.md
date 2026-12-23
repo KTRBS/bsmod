@@ -10,28 +10,28 @@ GitHub Pagesで公開しているBrawl Stars MOD配布サイト
 
 ## MODページの更新方法
 
-1. `resources/<mod名>/version.json`（と必要なら同フォルダの
+1. `mods/<mod名>/version.json`（と必要なら同フォルダの
    `icon.png` / `header.png` / `ss*.png` / `info_*.html`）を編集する
 2. `main` にpushすると GitHub Actions（`.github/workflows/generate.yml`）が
    `generate.js` を実行し、`mods/<mod名>/index.html` と `sitemap.xml` を
    自動生成して自動コミットする
 
-つまり通常の更新で触るのは `resources/` だけです。
+つまり通常の更新で触るのは `mods/<mod名>/` だけです。
+（2026-12-24に旧 resources フォルダを `mods/` へ一本化済み）
 
 ### 手で編集しないもの（自動生成）
 
-- `mods/*/index.html` — `template.html` + `resources/*/version.json` から生成
+- `mods/*/index.html` — `template.html` + `mods/*/version.json` から生成
 - `sitemap.xml` — `generate.js` が生成
 
-生成結果を直したいときは、入力側（`resources/`、`template.html`、`generate.js`）を直してください。
+生成結果を直したいときは、入力側（`mods/*/version.json` 等、`template.html`、`generate.js`）を直してください。
 
 ## ディレクトリの役割
 
 | 場所 | 役割 |
 |---|---|
 | `index.html` | トップページ（手書き、CSS/JS全部入り1ファイル） |
-| `resources/<mod名>/` | MODごとの素材と `version.json`。**生成の入力＝本体** |
-| `mods/<mod名>/` | 自動生成されたMODページ。手編集禁止 |
+| `mods/<mod名>/` | MODごとの素材・`version.json`（生成の入力＝本体）と自動生成された `index.html`（手編集禁止）が同居 |
 | `template.html` / `generate.js` | MODページ生成のテンプレートと生成スクリプト |
 | `tut/` | チュートリアルページと画像 |
 | `dev/<作者名>/` | 作者ごとのページと `data.json` |
@@ -64,5 +64,6 @@ GitHub Pagesで公開しているBrawl Stars MOD配布サイト
 ## 整理メモ
 
 - `legacy/` と `scre/` は削除対象ではなく、URL維持のため残す方針（2026-12-24決定）。
-- フォルダ名の大文字小文字（例: `dev/Dark/`）や綴り（例: `resources/rythm/`）も
+- `.github/workflows/generate.yml` のトリガー paths は手動更新が必要（App権限不足のため未変更）: 旧トリガー（resources配下）を `mods/*/version.json` と `mods/*/info_en.html` に差し替えること。それまでは version.json 編集だけでは自動生成が走らない（template.html / generate.js 変更と手動実行は有効）。
+- フォルダ名の大文字小文字（例: `dev/Dark/`）や綴り（例: `mods/rythm/`）も
   URLの一部なので、直す場合はリンク切れを許容するかリダイレクト手段を用意すること。

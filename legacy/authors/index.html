@@ -42,7 +42,7 @@
                 // 画面を書き換え
                 document.title = `${data.name} - Profile`;
                 document.getElementById('js-content').innerHTML = `
-                    <img src="./${authorId}/icon.png" class="profile-icon" onerror="this.src='../resources/default-user.png'">
+                    <img src="./${authorId}/icon.png" class="profile-icon" onerror="this.src='/mods/default-user.png'">
                     <h1>${data.name}</h1>
                     <p class="bio">${data.bio || ''}</p>
                     <div class="links">

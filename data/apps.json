@@ -555,8 +555,8 @@
         "name": "Cool Brawl",
         "codename": "cool",
         "link": "https://ktr.brawlmods.com/mods?id=cool",
-        "icon": "resources/cool/icon.png",
-        "ss1": "resources/cool/ss1.png"
+        "icon": "mods/cool/icon.png",
+        "ss1": "mods/cool/ss1.png"
     },
     {
         "name": "Cosmic (Netuke) V1.apk",
@@ -1962,8 +1962,8 @@
         "name": "Multi Brawl Classic",
         "codename": "mbcl",
         "link": "https://ktr.brawlmods.com/mods/mbcl",
-        "icon": "resources/mbcl/icon.png",
-        "ss1": "resources/mbcl/ss1.png"
+        "icon": "mods/mbcl/icon.png",
+        "ss1": "mods/mbcl/ss1.png"
     },
     {
         "name": "multi brawl mod by loltinub_revive.apk",
@@ -1973,8 +1973,8 @@
         "name": "Multi Brawl Original",
         "codename": "mbog",
         "link": "https://ktr.brawlmods.com/mods/mbog",
-        "icon": "resources/mbog/icon.png",
-        "ss1": "resources/mbog/ss1.png"
+        "icon": "mods/mbog/icon.png",
+        "ss1": "mods/mbog/ss1.png"
     },
     {
         "name": "Multi Purple.apk",
@@ -2068,8 +2068,8 @@
         "name": "NBS Offline",
         "codename": "nbs",
         "link": "https://ktr.brawlmods.com/mods?id=nbs",
-        "icon": "resources/nbs/icon.png",
-        "ss1": "resources/nbs/ss1.png"
+        "icon": "mods/nbs/icon.png",
+        "ss1": "mods/nbs/ss1.png"
     },
     {
         "name": "Ne1qo Brawl.apk",

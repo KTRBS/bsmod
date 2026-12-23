@@ -37,7 +37,7 @@
         .hero {
             position: relative;
             height: 250px;
-            background: url('../resources/tale/header.png') center/cover no-repeat;
+            background: url('/mods/tale/header.png') center/cover no-repeat;
             display: flex;
             align-items: flex-end;
             justify-content: flex-start; /* 左端寄せ */
@@ -114,7 +114,7 @@
 
     <div class="container">
         <div class="info-header">
-            <div class="icon-box"><img src="../resources/tale/icon.png" alt="Icon"></div>
+            <div class="icon-box"><img src="/mods/tale/icon.png" alt="Icon"></div>
             <div>
                 <p class="version-num" id="js-version">v---</p>
                 <div id="js-status" class="status-badge">----</div>
@@ -125,9 +125,9 @@
         <a href="#" id="js-download-link" class="download-btn">DOWNLOAD</a>
 
         <div class="ss-container">
-            <img src="../resources/tale/ss1.png" alt="Screenshot 1">
-            <img src="../resources/tale/ss2.png" alt="Screenshot 2">
-            <img src="../resources/tale/ss3.png" alt="Screenshot 3">
+            <img src="/mods/tale/ss1.png" alt="Screenshot 1">
+            <img src="/mods/tale/ss2.png" alt="Screenshot 2">
+            <img src="/mods/tale/ss3.png" alt="Screenshot 3">
         </div>
 
         <h2 class="section-title" id="ui-howto-title">How to Install</h2>
@@ -171,7 +171,7 @@
 
             try {
                 // 1. version.json の読み込み
-                const vRes = await fetch(`../resources/tale/version.json?${ts}`);
+                const vRes = await fetch(`/mods/tale/version.json?${ts}`);
                 const vData = await vRes.json();
                 
                 document.getElementById('js-version').textContent = vData.version;
@@ -199,7 +199,7 @@
 
                 // 2. 言語別 info_XX.html の読み込み
                 const infoFile = isJa ? 'info_ja.html' : 'info_en.html';
-                const infoRes = await fetch(`../resources/tale/${infoFile}?${ts}`);
+                const infoRes = await fetch(`/mods/tale/${infoFile}?${ts}`);
                 document.getElementById('js-info-content').innerHTML = await infoRes.text();
 
             } catch (e) {

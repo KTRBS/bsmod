@@ -6,14 +6,14 @@
     <title>KazareWare - Details</title>
     <meta property="og:title" content="Download Kazareware">
     <meta property="og:description" content="Kazareware, a Brawl stars mod that has more than 10 hakc features has just been released! Check out!">
-　　 <meta property="og:image" content="https://KTRBS.github.io/resources/kazare/icon.png"> <meta property="og:url" content="https://KTRBS.github.io/bsmod/kazare.html">
+　　 <meta property="og:image" content="https://ktr.brawlmods.com/mods/kazare/icon.png"> <meta property="og:url" content="https://KTRBS.github.io/bsmod/kazare.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Brawl Stars Mods">
 
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Download Kazareware">
     <meta name="twitter:description" content="Kazareware V67 Downlaod">
-    <meta name="twitter:image" content="https://KTRBS.github.io/resources/kazare/icon.png">
+    <meta name="twitter:image" content="https://ktr.brawlmods.com/mods/kazare/icon.png">
 
     <style>
         :root {
@@ -48,7 +48,7 @@
         .hero {
             position: relative;
             height: 250px;
-            background: url('../resources/kazare/header.png') center/cover no-repeat;
+            background: url('/mods/kazare/header.png') center/cover no-repeat;
             display: flex;
             align-items: flex-end;
             justify-content: flex-start;
@@ -125,7 +125,7 @@
 
     <div class="container">
         <div class="info-header">
-            <div class="icon-box"><img src="../resources/kazare/icon.png" alt="Icon"></div>
+            <div class="icon-box"><img src="/mods/kazare/icon.png" alt="Icon"></div>
             <div>
                 <p class="version-num" id="js-version">v---</p>
                 <div id="js-status" class="status-badge">----</div>
@@ -136,9 +136,9 @@
         <a href="#" id="js-download-link" class="download-btn">DOWNLOAD</a>
 
         <div class="ss-container">
-            <img src="../resources/kazare/ss1.png" alt="Screenshot 1">
-            <img src="../resources/kazare/ss2.png" alt="Screenshot 2">
-            <img src="../resources/kazare/ss3.png" alt="Screenshot 3">
+            <img src="/mods/kazare/ss1.png" alt="Screenshot 1">
+            <img src="/mods/kazare/ss2.png" alt="Screenshot 2">
+            <img src="/mods/kazare/ss3.png" alt="Screenshot 3">
         </div>
 
         <h2 class="section-title" id="ui-howto-title">How to Install</h2>
@@ -181,7 +181,7 @@
 
             try {
                 // version.json の読み込み (kazareフォルダ内)
-                const vRes = await fetch(`../resources/kazare/version.json?${ts}`);
+                const vRes = await fetch(`/mods/kazare/version.json?${ts}`);
                 const vData = await vRes.json();
                 
                 document.getElementById('js-version').textContent = vData.version;
@@ -207,7 +207,7 @@
 
                 // 言語別 info の読み込み
                 const infoFile = isJa ? 'info_ja.html' : 'info_en.html';
-                const infoRes = await fetch(`../resources/kazare/${infoFile}?${ts}`);
+                const infoRes = await fetch(`/mods/kazare/${infoFile}?${ts}`);
                 document.getElementById('js-info-content').innerHTML = await infoRes.text();
 
             } catch (e) {

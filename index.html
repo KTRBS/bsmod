@@ -494,7 +494,7 @@
             let ver = "", desc = currentLang === 'zh' ? "立即游玩" : (currentLang === 'ja' ? "今すぐプレイ" : "Play now"), supported = true;
             if (app.codename) {
                 try {
-                    const v = await fetch(`./resources/${app.codename}/version.json`).then(r => r.json());
+                    const v = await fetch(`./mods/${app.codename}/version.json`).then(r => r.json());
                     ver = formatVersion(v.version);
                     if (isIOS) supported = (app.type === 'ipa' || v.iossupport === 'available');
                     else supported = (app.type !== 'ipa' && v.androidsupport !== 'unavailable');
@@ -609,7 +609,7 @@
             container.innerHTML = "";
             for (const app of prodData) {
                 const details = await fetchAppDetails(app);
-                const iconPath = app.icon ? `./${app.icon}` : `./resources/${app.codename}/icon.png`;
+                const iconPath = app.icon ? `./${app.icon}` : `./mods/${app.codename}/icon.png`;
                 container.innerHTML += `<a href="${app.link}" class="mod-row"><img src="${iconPath}" class="mod-icon" onerror="this.style.opacity='0'"><div class="mod-info"><div class="mod-name-container"><div class="mod-name">${app.name}</div><div class="mod-version">${details.ver}</div></div><div class="mod-sub">${details.desc}</div></div>${createActionHtml(details.supported)}</a>`;
             }
         }
@@ -621,7 +621,7 @@
             if (!filtered.length) { document.getElementById('offline-mods-card').style.display='none'; return; }
             for (const app of filtered) {
                 const details = await fetchAppDetails(app);
-                const iconPath = app.icon ? `./${app.icon}` : `./resources/${app.codename}/icon.png`;
+                const iconPath = app.icon ? `./${app.icon}` : `./mods/${app.codename}/icon.png`;
                 container.innerHTML += `<a href="${app.link}" class="mod-row"><img src="${iconPath}" class="mod-icon" onerror="this.style.opacity='0'"><div class="mod-info"><div class="mod-name-container"><div class="mod-name">${app.name}</div><div class="mod-version">${details.ver}</div></div><div class="mod-sub">${details.desc}</div></div>${createActionHtml(details.supported)}</a>`;
             }
         }
@@ -643,8 +643,8 @@
                 item.href = app.link;
                 item.className = 'search-result-item';
                 
-                const iconUrl = app.icon ? `./${app.icon}` : (app.codename ? `./resources/${app.codename}/icon.png` : null);
-                const ssUrl = app.ss1 ? `./${app.ss1}` : (app.codename ? `./resources/${app.codename}/ss1.png` : null);
+                const iconUrl = app.icon ? `./${app.icon}` : (app.codename ? `./mods/${app.codename}/icon.png` : null);
+                const ssUrl = app.ss1 ? `./${app.ss1}` : (app.codename ? `./mods/${app.codename}/ss1.png` : null);
                 
                 const imgTag = iconUrl ? `<img src="${iconUrl}" class="mod-icon" onerror="this.style.opacity='0'">` : `<div class="mod-icon" style="background:transparent;"></div>`;
                 
@@ -664,7 +664,7 @@
             for (const app of allData) {
                 if (!app.codename) continue;
                 try {
-                    const v = await fetch(`./resources/${app.codename}/version.json`).then(r => r.json());
+                    const v = await fetch(`./mods/${app.codename}/version.json`).then(r => r.json());
                     if (v.authors && Array.isArray(v.authors)) {
                         v.authors.forEach(auth => {
                             if (!devMap[auth.id]) devMap[auth.id] = { name: auth.name, count: 0, id: auth.id };

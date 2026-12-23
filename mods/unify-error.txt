@@ -1,5 +1,0 @@
-+ git rm -q mods/unify-error.txt
-resources/ already gone; resuming with reference rewrites
-edited template.html
-
-FAIL: 'const resDir = `../resources/${codename}`;' not found in mods/index.html

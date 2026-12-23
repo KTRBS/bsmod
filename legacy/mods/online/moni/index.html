@@ -7,7 +7,7 @@
     
     <meta id="meta-desc" property="og:description" content="Moni Brawl 最新版をダウンロード">
     <meta id="og-title" property="og:title" content="Moni Brawl - Details">
-    <meta property="og:image" content="../../../resources/moni/icon.png">
+    <meta property="og:image" content="/mods/moni/icon.png">
     <meta property="og:type" content="website">
 
     <style>
@@ -68,7 +68,7 @@
         /* --- Hero --- */
         .hero {
             position: relative; height: 240px;
-            background: url('../../../resources/moni/header.png') center/cover no-repeat;
+            background: url('/mods/moni/header.png') center/cover no-repeat;
             display: flex; align-items: flex-end;
         }
         .hero::after {
@@ -144,7 +144,7 @@
 
     <div id="js-sticky-header" class="sticky-header">
         <div class="sticky-info">
-            <img src="../../../resources/moni/icon.png" alt="Icon">
+            <img src="/mods/moni/icon.png" alt="Icon">
             <span>Moni Brawl</span>
         </div>
         <a href="#" class="sticky-dl-btn">GET</a>
@@ -156,7 +156,7 @@
 
     <div class="container">
         <div class="info-header">
-            <div class="icon-box"><img src="../../../resources/moni/icon.png" alt="Icon"></div>
+            <div class="icon-box"><img src="/mods/moni/icon.png" alt="Icon"></div>
             <div>
                 <div class="version-wrapper">
                     <p class="version-num" id="js-version">v---</p>
@@ -175,9 +175,9 @@
         <div id="js-dl-area"></div>
 
         <div class="ss-container">
-            <img src="../../../resources/moni/ss1.png" alt="SS1">
-            <img src="../../../resources/moni/ss2.png" alt="SS2">
-            <img src="../../../resources/moni/ss3.png" alt="SS3">
+            <img src="/mods/moni/ss1.png" alt="SS1">
+            <img src="/mods/moni/ss2.png" alt="SS2">
+            <img src="/mods/moni/ss3.png" alt="SS3">
         </div>
 
         <h2 class="section-title" id="ui-howto-title">How to Install</h2>
@@ -214,7 +214,7 @@
 
             try {
                 // version.json 読み込み
-                const vRes = await fetch(`../../../resources/${codename}/version.json?${ts}`);
+                const vRes = await fetch(`/mods/${codename}/version.json?${ts}`);
                 const vData = await vRes.json();
                 
                 document.getElementById('js-version').textContent = 'v' + vData.version;
@@ -271,7 +271,7 @@
 
                 // 紹介文読み込み
                 const infoFile = isJa ? 'info_ja.html' : 'info_en.html';
-                const infoRes = await fetch(`../../../resources/${codename}/${infoFile}?${ts}`);
+                const infoRes = await fetch(`/mods/${codename}/${infoFile}?${ts}`);
                 if (infoRes.ok) document.getElementById('js-info-content').innerHTML = await infoRes.text();
 
             } catch (e) { console.error("Initialize error:", e); }

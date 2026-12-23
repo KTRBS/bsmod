@@ -3,35 +3,35 @@
         "name": "FLBS Brawl",
         "codename": "flbs",
         "link": "https://ktr.brawlmods.com/mods?id=flbs",
-        "icon": "resources/flbs/icon.png",
-        "ss1": "resources/flbs/ss1.png"
+        "icon": "mods/flbs/icon.png",
+        "ss1": "mods/flbs/ss1.png"
     },
    {
         "name": "Batus Brawl",
         "codename": "Batus",
         "link": "https://ktr.brawlmods.com/mods?id=batus",
-        "icon": "resources/batus/icon.png",
-        "ss1": "resources/batus/ss1.png"
+        "icon": "mods/batus/icon.png",
+        "ss1": "mods/batus/ss1.png"
    },
    {
         "name": "Cao Dong Brawl",
         "codename": "cao",
         "link": "https://ktr.brawlmods.com/mods?id=cao",
-        "icon": "resources/cao/icon.png",
-        "ss1": "resources/cao/ss1.png"
+        "icon": "mods/cao/icon.png",
+        "ss1": "mods/cao/ss1.png"
     },
     {
         "name": "Rainbow Brawl",
         "codename": "rib",
         "link": "https://ktr.brawlmods.com/mods?id=rib",
-        "icon": "resources/rib/icon.png",
-        "ss1": "resources/rib/ss1.png"
+        "icon": "mods/rib/icon.png",
+        "ss1": "mods/rib/ss1.png"
     },
     {
         "name": "Phonk Brawl",
         "codename": "phonk",
         "link": "https://ktr.brawlmods.com/mods?id=phonk",
-        "icon": "resources/phonk/icon.png",
-        "ss1": "resources/phonk/ss1.png"
+        "icon": "mods/phonk/icon.png",
+        "ss1": "mods/phonk/ss1.png"
     }
 ]

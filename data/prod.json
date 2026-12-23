@@ -3,8 +3,8 @@
         "name": "Tale Stars",
         "codename": "tale",
         "link": "https://ktr.brawlmods.com/mods/tale",
-        "icon": "resources/tale/icon.png",
-        "ss1": "resources/tale/ss1.png",
+        "icon": "mods/tale/icon.png",
+        "ss1": "mods/tale/ss1.png",
         "ios": "true"
         
     },
@@ -12,8 +12,8 @@
         "name": "BSRE",
         "codename": "bsre",
         "link": "https://ktr.brawlmods.com/mods/bsre",
-        "icon": "resources/bsre/icon.png",
-        "ss1": "resources/bsre/ss1.png",
+        "icon": "mods/bsre/icon.png",
+        "ss1": "mods/bsre/ss1.png",
         "ios": "true"   
     } 
 ]
