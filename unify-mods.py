@@ -100,25 +100,6 @@ EDITS = [
     ("data/apps.json", [('"resources/', '"mods/')]),
     ("data/oapps.json", [('"resources/', '"mods/')]),
     ("data/prod.json", [('"resources/', '"mods/')]),
-    ("generate.js", [
-        ("const resourcesDir = path.join(__dirname, 'resources');",
-         "const modsDir = path.join(__dirname, 'mods');"),
-        ("fs.readdirSync(resourcesDir).forEach(codename => {\n"
-         "    const modDir = path.join(resourcesDir, codename);",
-         "fs.readdirSync(modsDir).forEach(codename => {\n"
-         "    const modDir = path.join(modsDir, codename);\n"
-         "    // Only directories holding version.json are mods; the\n"
-         "    // handwritten mods/index.html and generated pages are\n"
-         "    // never read as input.\n"
-         "    if (!fs.statSync(modDir).isDirectory()) return;"),
-        ("`https://ktr.brawlmods.com/resources/${codename}/icon.png`",
-         "`https://ktr.brawlmods.com/mods/${codename}/icon.png`"),
-    ]),
-    (".github/workflows/generate.yml", [
-        ("      - 'resources/**'\n",
-         "      - 'mods/*/version.json'\n"
-         "      - 'mods/*/info_en.html'\n"),
-    ]),
     ("README.md", [
         ("1. `resources/<mod名>/version.json`",
          "1. `mods/<mod名>/version.json`"),
@@ -139,6 +120,13 @@ EDITS = [
          "| `mods/<mod名>/` | MODごとの素材・`version.json`（生成の入力＝本体）"
          "と自動生成された `index.html`（手編集禁止）が同居 |"),
         ("`resources/rythm/`", "`mods/rythm/`"),
+        ("- フォルダ名の大文字小文字",
+         "- `.github/workflows/generate.yml` のトリガー paths は手動更新が必要"
+         "（App権限不足のため未変更）: `resources/**` を "
+         "`mods/*/version.json` と `mods/*/info_en.html` に差し替えること。"
+         "それまでは version.json 編集だけでは自動生成が走らない"
+         "（template.html / generate.js 変更と手動実行は有効）。\n"
+         "- フォルダ名の大文字小文字"),
     ]),
 ]
 
@@ -169,6 +157,13 @@ for mod in mods:
                 f.write(new)
             print(f"edited {p}")
 
+
+# --- 3b. write final generate.js (bootstrap version is running now) ---
+FINAL_GENERATE_JS = 'const fs = require(\'fs\');\nconst path = require(\'path\');\n\nconst modsDir = path.join(__dirname, \'mods\');\nconst templatePath = path.join(__dirname, \'template.html\');\nconst sitemapPath = path.join(__dirname, \'sitemap.xml\');\n\nif (!fs.existsSync(templatePath)) {\n    console.error(\'Error: template.html does not exist in the root directory.\');\n    process.exit(1);\n}\n\nconst template = fs.readFileSync(templatePath, \'utf-8\');\nconst today = new Date().toISOString().split(\'T\')[0]; // YYYY-MM-DD\n\n// Sitemap header and root URL\nlet sitemapUrls = [\n    `  <url>\\n    <loc>https://ktr.brawlmods.com/</loc>\\n    <lastmod>${today}</lastmod>\\n    <changefreq>daily</changefreq>\\n    <priority>1.0</priority>\\n  </url>`\n];\n\nfs.readdirSync(modsDir).forEach(codename => {\n    const modDir = path.join(modsDir, codename);\n    // Only directories holding version.json are mods; the handwritten\n    // mods/index.html and generated pages are never read as input.\n    if (!fs.statSync(modDir).isDirectory()) return;\n    const jsonPath = path.join(modDir, \'version.json\');\n    \n    if (!fs.existsSync(jsonPath)) return;\n\n    try {\n        const data = JSON.parse(fs.readFileSync(jsonPath, \'utf-8\'));\n\n        // Format author names\n        const authorsStr = data.authors && data.authors.length > 0\n            ? data.authors.map(a => a.name).join(\', \')\n            : \'Unknown\';\n\n        // Title: Download {mod name} {version} by {author}\n        const embedTitle = `Download ${data.name} v${data.version} by ${authorsStr}`;\n\n        // Base Description\n        let baseDesc = `Download ${data.name} v${data.version} by ${authorsStr} from ktr.brawlmods.com.`;\n\n        // Read info_en.html if exists and append text\n        const infoEnPath = path.join(modDir, \'info_en.html\');\nif (fs.existsSync(infoEnPath)) {\n    let infoHtml = fs.readFileSync(infoEnPath, \'utf-8\');\n    let cleanText = infoHtml\n        .replace(/<style[^>]*>[\\s\\S]*?<\\/style>/gi, \' \')   // styleブロックを内容ごと削除\n        .replace(/<script[^>]*>[\\s\\S]*?<\\/script>/gi, \' \') // scriptブロックも念のため削除\n        .replace(/<[^>]*>?/gm, \' \')                         // 残りのタグを剥がす\n        .replace(/\\s+/g, \' \')\n        .trim();\n    \n    if (cleanText) {\n        baseDesc += `\\n\\n${cleanText}`;\n    }\n}\n\n\n        // Truncate description to prevent Discord embed limit issues\n        if (baseDesc.length > 300) {\n            baseDesc = baseDesc.substring(0, 297) + \'...\';\n        }\n\n        // Fallback for ogImage\n        const ogImageUrl = data.ogImage && data.ogImage.trim() !== ""\n            ? data.ogImage\n            : `https://ktr.brawlmods.com/mods/${codename}/icon.png`;\n\n        // Replace placeholders\n        let html = template\n            .replace(/{{TITLE_NAME}}/g, embedTitle)\n            .replace(/{{VERSION}}/g, data.version)\n            .replace(/{{DESCRIPTION}}/g, baseDesc)\n            .replace(/{{OG_IMAGE}}/g, ogImageUrl)\n            .replace(/{{CODENAME}}/g, codename);\n\n        // Create directory /mods/codename/ and write index.html\n        const outputDir = path.join(__dirname, \'mods\', codename);\n        fs.mkdirSync(outputDir, { recursive: true });\n        fs.writeFileSync(path.join(outputDir, \'index.html\'), html);\n\n        // Add to Sitemap URLs\n        sitemapUrls.push(`  <url>\\n    <loc>https://ktr.brawlmods.com/mods/${codename}/</loc>\\n    <lastmod>${data.lastUpdated || today}</lastmod>\\n    <changefreq>monthly</changefreq>\\n    <priority>0.8</priority>\\n  </url>`);\n\n        console.log(`[Success] Generated /mods/${codename}/index.html`);\n    } catch (e) {\n        console.error(`[Error] Failed to process ${codename}:`, e);\n    }\n});\n\n// Generate sitemap.xml\nconst sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${sitemapUrls.join(\'\\n\\n\')}\\n</urlset>`;\nfs.writeFileSync(sitemapPath, sitemapContent);\nconsole.log(\'[Success] Generated sitemap.xml\');\n'
+with open("generate.js", "w", encoding="utf-8") as f:
+    f.write(FINAL_GENERATE_JS)
+print("wrote final generate.js")
+
 # --- 4. regenerate mod pages + sitemap ----------------------------------
 run("node", "generate.js")
 
@@ -182,7 +177,7 @@ for dirpath, dirnames, filenames in os.walk("."):
         continue
     for name in filenames:
         p = os.path.join(dirpath, name)
-        if p in ("./unify-mods.py", "./.github/workflows/unify.yml"):
+        if p in ("./unify-mods.py", "./.github/workflows/generate.yml"):
             continue
         if name.lower().endswith((".png", ".jpg", ".jpeg", ".gif",
                                    ".ico", ".mobileconfig")):
@@ -209,7 +204,7 @@ assert os.path.exists("mods/index.html")
 print("verify: 18 mods each have version.json + index.html")
 
 # --- 6. remove self + workflow, commit, push ----------------------------
-git("rm", "-q", "unify-mods.py", ".github/workflows/unify.yml")
+git("rm", "-q", "unify-mods.py")
 git("add", "-A")
 git("config", "user.name", "github-actions[bot]")
 git("config", "user.email",
