@@ -27,6 +27,9 @@ def git(*args):
     run("git", *args)
 
 
+if os.path.exists("mods/unify-error.txt"):
+    git("rm", "-q", "mods/unify-error.txt")
+
 # --- 1. discard the three colliding/stub files -------------------------
 for p in ("resources/bsre/index.html", "resources/tale/index.html",
           "resources/info.html"):
