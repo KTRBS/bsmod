@@ -1,0 +1,136 @@
++ git rm -q resources/bsre/index.html
++ git rm -q resources/tale/index.html
++ git rm -q resources/info.html
++ git mv resources/batus/header.png mods/batus/header.png
++ git mv resources/batus/icon.png mods/batus/icon.png
++ git mv resources/batus/ss1.png mods/batus/ss1.png
++ git mv resources/batus/ss2.png mods/batus/ss2.png
++ git mv resources/batus/ss3.png mods/batus/ss3.png
++ git mv resources/batus/version.json mods/batus/version.json
++ git mv resources/bsd/icon.png mods/bsd/icon.png
++ git mv resources/bsd/version.json mods/bsd/version.json
++ git mv resources/bsre/header.png mods/bsre/header.png
++ git mv resources/bsre/icon.png mods/bsre/icon.png
++ git mv resources/bsre/info_en_ios.html mods/bsre/info_en_ios.html
++ git mv resources/bsre/info_ja_ios.html mods/bsre/info_ja_ios.html
++ git mv resources/bsre/ss1.png mods/bsre/ss1.png
++ git mv resources/bsre/ss2.png mods/bsre/ss2.png
++ git mv resources/bsre/ss3.png mods/bsre/ss3.png
++ git mv resources/bsre/version.json mods/bsre/version.json
++ git mv resources/cao/version.json mods/cao/version.json
++ git mv resources/cool/header.png mods/cool/header.png
++ git mv resources/cool/icon.png mods/cool/icon.png
++ git mv resources/cool/ss1.png mods/cool/ss1.png
++ git mv resources/cool/version.json mods/cool/version.json
++ git mv resources/deto/icon.png mods/deto/icon.png
++ git mv resources/deto/version.json mods/deto/version.json
++ git mv resources/flbs/header.png mods/flbs/header.png
++ git mv resources/flbs/icon.png mods/flbs/icon.png
++ git mv resources/flbs/info_en.html mods/flbs/info_en.html
++ git mv resources/flbs/ss1.png mods/flbs/ss1.png
++ git mv resources/flbs/ss2.png mods/flbs/ss2.png
++ git mv resources/flbs/ss3.png mods/flbs/ss3.png
++ git mv resources/flbs/ss4.png mods/flbs/ss4.png
++ git mv resources/flbs/version.json mods/flbs/version.json
++ git mv resources/kazare/header.png mods/kazare/header.png
++ git mv resources/kazare/icon.png mods/kazare/icon.png
++ git mv resources/kazare/info_en.html mods/kazare/info_en.html
++ git mv resources/kazare/info_ja.html mods/kazare/info_ja.html
++ git mv resources/kazare/ss1.png mods/kazare/ss1.png
++ git mv resources/kazare/ss2.png mods/kazare/ss2.png
++ git mv resources/kazare/ss3.png mods/kazare/ss3.png
++ git mv resources/kazare/ss4.png mods/kazare/ss4.png
++ git mv resources/kazare/version.json mods/kazare/version.json
++ git mv resources/mbcl/version.json mods/mbcl/version.json
++ git mv resources/mbog/version.json mods/mbog/version.json
++ git mv resources/moni/header.png mods/moni/header.png
++ git mv resources/moni/icon.png mods/moni/icon.png
++ git mv resources/moni/info_en.html mods/moni/info_en.html
++ git mv resources/moni/ss1.png mods/moni/ss1.png
++ git mv resources/moni/version.json mods/moni/version.json
++ git mv resources/nbs/header.png mods/nbs/header.png
++ git mv resources/nbs/icon.png mods/nbs/icon.png
++ git mv resources/nbs/info_en.html mods/nbs/info_en.html
++ git mv resources/nbs/info_en_ios.html mods/nbs/info_en_ios.html
++ git mv resources/nbs/info_ja_ios.html mods/nbs/info_ja_ios.html
++ git mv resources/nbs/ss1.png mods/nbs/ss1.png
++ git mv resources/nbs/version.json mods/nbs/version.json
++ git mv resources/phonk/icon.png mods/phonk/icon.png
++ git mv resources/phonk/version.json mods/phonk/version.json
++ git mv resources/rib/version.json mods/rib/version.json
++ git mv resources/rythm/header.png mods/rythm/header.png
++ git mv resources/rythm/icon.png mods/rythm/icon.png
++ git mv resources/rythm/info_en.html mods/rythm/info_en.html
++ git mv resources/rythm/info_ja.html mods/rythm/info_ja.html
++ git mv resources/rythm/ss1.png mods/rythm/ss1.png
++ git mv resources/rythm/ss2.png mods/rythm/ss2.png
++ git mv resources/rythm/ss3.png mods/rythm/ss3.png
++ git mv resources/rythm/version.json mods/rythm/version.json
++ git mv resources/sst/icon.png mods/sst/icon.png
++ git mv resources/sst/version.json mods/sst/version.json
++ git mv resources/switch/header.png mods/switch/header.png
++ git mv resources/switch/version.json mods/switch/version.json
++ git mv resources/tale/header.png mods/tale/header.png
++ git mv resources/tale/icon.png mods/tale/icon.png
++ git mv resources/tale/info.html mods/tale/info.html
++ git mv resources/tale/info_en.html mods/tale/info_en.html
++ git mv resources/tale/info_ja_ios.html mods/tale/info_ja_ios.html
++ git mv resources/tale/ss1.png mods/tale/ss1.png
++ git mv resources/tale/ss2.png mods/tale/ss2.png
++ git mv resources/tale/ss3.png mods/tale/ss3.png
++ git mv resources/tale/version.json mods/tale/version.json
+moved 78 files from resources/ to mods/
+edited template.html
+edited mods/index.html
+edited index.html
+edited p.html
+edited dev/index.html
+edited kazare.html
+edited tale.html
+edited kazare/index.json
+edited tut/tale/index.html
+edited legacy/index.html
+edited legacy/beta/index.html
+edited legacy/p.html
+edited legacy/authors/index.html
+edited legacy/authors/moni/index.html
+edited legacy/authors/ryo/index.html
+edited legacy/authors/sqk/index.html
+edited legacy/mods/online/moni/index.html
+edited legacy/mods/prod/tale/index.html
+edited data/apps.json
+edited data/oapps.json
+edited data/prod.json
+edited README.md
+edited mods/batus/version.json
+edited mods/bsd/version.json
+edited mods/bsre/version.json
+edited mods/cool/version.json
+edited mods/flbs/version.json
+edited mods/switch/version.json
+edited mods/tale/version.json
+edited mods/tale/info_en.html
+wrote final generate.js
++ node generate.js
+[Success] Generated /mods/batus/index.html
+[Success] Generated /mods/bsd/index.html
+[Success] Generated /mods/bsre/index.html
+[Success] Generated /mods/cao/index.html
+[Success] Generated /mods/cool/index.html
+[Success] Generated /mods/deto/index.html
+[Success] Generated /mods/flbs/index.html
+[Success] Generated /mods/kazare/index.html
+[Success] Generated /mods/mbcl/index.html
+[Success] Generated /mods/mbog/index.html
+[Success] Generated /mods/moni/index.html
+[Success] Generated /mods/nbs/index.html
+[Success] Generated /mods/phonk/index.html
+[Success] Generated /mods/rib/index.html
+[Success] Generated /mods/rythm/index.html
+[Success] Generated /mods/sst/index.html
+[Success] Generated /mods/switch/index.html
+[Success] Generated /mods/tale/index.html
+[Success] Generated sitemap.xml
+FAIL: remaining resources/ references:
+./mods/tale/info_ja_ios.html:11: <meta property="og:image" content="/resources/tale/icon.png">
+

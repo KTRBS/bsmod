@@ -18,7 +18,7 @@ How to Purchase & Install Tale+ Tale+ Setup Guide A complete guide from purchase
     <meta property="og:description" content="Download Tale Stars v70 [TS V12] by sqk from ktr.brawlmods.com.
 
 How to Purchase & Install Tale+ Tale+ Setup Guide A complete guide from purchase to activation 1. How to Purchase Tale+ 1 Start the Bot Open Tale Bot Open the link and tap "start" at the very bottom. If the link says it's invalid, p...">
-    <meta property="og:image" content="https://ktr.brawlmods.com/resources/tale/icon.png">
+    <meta property="og:image" content="https://ktr.brawlmods.com/mods/tale/icon.png">
     <meta property="og:url" content="https://ktr.brawlmods.com/mods/tale/">
     <meta name="theme-color" content="#007aff">
     <meta name="twitter:card" content="summary">
@@ -239,7 +239,7 @@ How to Purchase & Install Tale+ Tale+ Setup Guide A complete guide from purchase
         async function initPage() {
             if(!codename) return;
             const device = getOS();
-            const resDir = `../../resources/${codename}`;
+            const resDir = `.`;
             const t = uiText[currentLang];
             
             document.getElementById('ui-info-heading').textContent = t.info;
@@ -430,9 +430,9 @@ How to Purchase & Install Tale+ Tale+ Setup Guide A complete guide from purchase
                     if (!id || id === codename) return;
                     
                     try {
-                        const itemV = await fetch(`../../resources/${id}/version.json`).then(r => r.json());
+                        const itemV = await fetch(`../${id}/version.json`).then(r => r.json());
                         const desc = itemV.meta?.[currentLang]?.desc || itemV.meta?.en?.desc || "";
-                        const html = `<a href="../${id}/" class="app-row"><img src="../../resources/${id}/icon.png" loading="lazy"><div class="app-info"><div class="app-name">${itemV.name}</div><div class="app-desc">${desc}</div></div><div class="get-small-btn">${t.get}</div></a>`;
+                        const html = `<a href="../${id}/" class="app-row"><img src="../${id}/icon.png" loading="lazy"><div class="app-info"><div class="app-name">${itemV.name}</div><div class="app-desc">${desc}</div></div><div class="get-small-btn">${t.get}</div></a>`;
                         
                         if (itemV.authors?.some(a => a.id === primaryAuthor.id)) {
                             moreList.insertAdjacentHTML('beforeend', html);
