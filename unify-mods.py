@@ -146,7 +146,9 @@ for path, pairs in EDITS:
 
 # ogImage absolute URLs inside moved version.json files + tale info page
 for mod in mods:
-    for name in ("version.json", "info_en.html"):
+    for name in os.listdir(os.path.join("mods", mod)):
+        if not name.endswith((".json", ".html")) or name == "index.html":
+            continue
         p = os.path.join("mods", mod, name)
         if not os.path.exists(p):
             continue
