@@ -1,0 +1,11 @@
+{
+  "displayName": "Yusuf",
+  "apps": [
+    {
+      "id": "anode",
+      "mode": "prod",
+      "name": "Anode Stars",
+      "subtitle": "Anode Stars by Yusuf, Zaks"
+    }
+  ]
+}

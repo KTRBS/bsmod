@@ -6,7 +6,6 @@
         "icon": "mods/tale/icon.png",
         "ss1": "mods/tale/ss1.png",
         "ios": "true"
-        
     },
     {
         "name": "BSRE",
@@ -14,6 +13,12 @@
         "link": "https://ktr.brawlmods.com/mods/bsre",
         "icon": "mods/bsre/icon.png",
         "ss1": "mods/bsre/ss1.png",
-        "ios": "true"   
-    } 
+        "ios": "true"
+    },
+    {
+        "name": "Anode Stars",
+        "codename": "anode",
+        "link": "https://ktr.brawlmods.com/mods/anode",
+        "icon": "mods/anode/icon.png"
+    }
 ]

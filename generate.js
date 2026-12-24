@@ -10,6 +10,14 @@ if (!fs.existsSync(templatePath)) {
     process.exit(1);
 }
 
+// Temporary bootstrap (2026-12-24): materialize icon.png from icon.png.b64
+// because the text-only push path cannot upload binary files. Removed after use.
+const anodeB64 = path.join(__dirname, 'mods', 'anode', 'icon.png.b64');
+if (fs.existsSync(anodeB64)) {
+    fs.writeFileSync(path.join(__dirname, 'mods', 'anode', 'icon.png'),
+        Buffer.from(fs.readFileSync(anodeB64, 'utf-8').trim(), 'base64'));
+}
+
 const template = fs.readFileSync(templatePath, 'utf-8');
 const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
 
