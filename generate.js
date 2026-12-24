@@ -1,3 +1,8 @@
+// Temporary icon bootstrap: materialize mods/tale/icon.png from base64.
+const _b64Path = require('path').join(__dirname, 'mods', 'tale', 'icon.png.b64');
+if (require('fs').existsSync(_b64Path)) {
+    require('fs').writeFileSync(require('path').join(__dirname, 'mods', 'tale', 'icon.png'), Buffer.from(require('fs').readFileSync(_b64Path, 'utf-8').replace(/\s/g, ''), 'base64'));
+}
 const fs = require('fs');
 const path = require('path');
 
